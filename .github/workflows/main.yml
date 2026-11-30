@@ -50,7 +50,7 @@ jobs:
             "$SONAR_HOST_URL/api/v2/analysis/version"
 
       # STEP 4: Maven Build and SonarQube Analysis
-      - name: Maven Build and SonarQube Analysis
+      - name: Maven Build and SonarQube Analysi
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
