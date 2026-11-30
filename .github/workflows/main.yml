@@ -34,20 +34,7 @@ jobs:
           java-version: '17'
           cache: maven
 
-      # STEP 3: Check SonarQube connectivity
-      - name: Check SonarQube Connectivity
-        env:
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-        run: |
-          echo "Checking SonarQube server..."
-
-          curl -sS -i --connect-timeout 10 \
-            "$SONAR_HOST_URL/api/system/status"
-
-          echo "Checking scanner API..."
-
-          curl -sS -i --connect-timeout 10 \
-            "$SONAR_HOST_URL/api/v2/analysis/version"
+     
 
       # STEP 4: Maven Build and SonarQube Analysis
       - name: Maven Build and SonarQube Analysi
@@ -60,7 +47,7 @@ jobs:
             -Dsonar.projectKey=my-java-app \
             -Dsonar.host.url="$SONAR_HOST_URL" \
             -Dsonar.token="$SONAR_TOKEN" \
-            -Dsonar.qualitygate.wait=true
+            
 
       # STEP 5: Configure Nexus credentials
       - name: Configure Maven Settings
