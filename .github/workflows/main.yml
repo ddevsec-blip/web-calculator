@@ -1,16 +1,13 @@
-name: test-if
-on: 
-  push:
-    branches:
-      - main
-      - test
+name: test-outputs
+on: push
 jobs:
-  test:
+  job1:
     runs-on: ubuntu-latest
     steps:
-      - name: run if main branch push
-        if: github.ref =='refs/heads/main'
-        run: echo "this is main"
+      - name: step-1 
+        id: step1
+        run: echo "version=0.1" >> $GITHUB_OUTPUT
 
-      - name: run this step
-        run: echo "this is manual"
+      - name: step-2
+        run: echo "the version ${{ steps.step1.outputs.version }}"
+        
